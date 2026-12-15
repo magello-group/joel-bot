@@ -36,6 +36,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Also update indirect (transitive) crates in Cargo.lock, not only the ones
+    # listed in Cargo.toml: lockfile maintenance, like a weekly `cargo update`.
+    allow:
+      - dependency-type: "all"
     groups:
       minor-and-patch:
         patterns:
